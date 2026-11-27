@@ -6,6 +6,7 @@ import numpy as np
 from utils import load_image, save_image, read_file, message_to_bits, psnr, mse, HEADER_BITS
 import chan_cheng
 import mielikainen
+import pvd
 
 COVERS, MESSAGES, RESULTS = "data/covers", "data/messages", "results"
 
@@ -13,7 +14,9 @@ COVERS, MESSAGES, RESULTS = "data/covers", "data/messages", "results"
 METHODS = [(f"LSB k={k}", chan_cheng, {"k": k, "use_opap": False}) for k in (1, 2, 3, 4)] \
         + [(f"OPAP k={k}", chan_cheng, {"k": k, "use_opap": True}) for k in (1, 2, 3, 4)] \
         + [("LSBM", mielikainen, {"revisited": False}),
-           ("LSBMR", mielikainen, {"revisited": True})]
+           ("LSBMR", mielikainen, {"revisited": True}),
+           ("PVD 6p", pvd, {"widths": pvd.WIDTHS}),
+           ("PVD 13p", pvd, {"widths": pvd.WIDTHS_FINE})]
 
 
 def files(folder):

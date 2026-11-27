@@ -1,12 +1,13 @@
 # python main.py embed --alg chan_cheng --cover obraz.png --message tekst.txt --out stego.png --k 2
 # python main.py extract --alg chan_cheng --stego stego.png --out odczyt.txt --k 2
-# --alg mielikainen (--lsbm = zwykle LSB matching), --key 1234 = kolejnosc pikseli z klucza
+# --alg mielikainen (--lsbm = zwykle LSB matching), --alg pvd, --key 1234 = kolejnosc pikseli z klucza
 import argparse
 from utils import load_image, save_image, read_file, write_file, message_to_bits, psnr
 import chan_cheng
 import mielikainen
+import pvd
 
-ALGORITHMS = {"chan_cheng": chan_cheng, "mielikainen": mielikainen}
+ALGORITHMS = {"chan_cheng": chan_cheng, "mielikainen": mielikainen, "pvd": pvd}
 
 parser = argparse.ArgumentParser()
 parser.add_argument("mode", choices=["embed", "extract"])
