@@ -7,6 +7,7 @@ from utils import load_image, save_image, read_file, message_to_bits, psnr, mse,
 import chan_cheng
 import mielikainen
 import pvd
+import luo
 
 COVERS, MESSAGES, RESULTS = "data/covers", "data/messages", "results"
 
@@ -16,7 +17,8 @@ METHODS = [(f"LSB k={k}", chan_cheng, {"k": k, "use_opap": False}) for k in (1, 
         + [("LSBM", mielikainen, {"revisited": False}),
            ("LSBMR", mielikainen, {"revisited": True}),
            ("PVD 6p", pvd, {"widths": pvd.WIDTHS}),
-           ("PVD 13p", pvd, {"widths": pvd.WIDTHS_FINE})]
+           ("PVD 13p", pvd, {"widths": pvd.WIDTHS_FINE}),
+           ("Luo EA", luo, {})]
 
 
 def files(folder):
