@@ -1,5 +1,5 @@
-numpy
 pillow
+customtkinter
 # tylko do download_data.py:
 scikit-image
 tifffile
